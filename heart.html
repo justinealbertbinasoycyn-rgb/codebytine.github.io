@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moving Glowing Heart</title>
+    <style>
+        body {
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        .heart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .heart {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-color: #e53935;
+            transform: rotate(-45deg);
+            animation: heartbeat 1.5s infinite ease-in-out, moveHeart 10s linear infinite;
+            box-shadow: 0 0 30px #e53935;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-color: #e53935;
+            border-radius: 50%;
+            box-shadow: 0 0 30px #e53935;
+        }
+
+        .heart::before {
+            top: -100px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: 100px;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: rotate(-45deg) scale(1);
+            }
+            50% {
+                transform: rotate(-45deg) scale(1.2);
+            }
+            100% {
+                transform: rotate(-45deg) scale(1);
+            }
+        }
+
+        @keyframes moveHeart {
+            0% {
+                transform: translate(0, 0) rotate(-45deg);
+            }
+            25% {
+                transform: translate(50px, 50px) rotate(-45deg);
+            }
+            50% {
+                transform: translate(0px, 100px) rotate(-45deg);
+            }
+            75% {
+                transform: translate(-50px, 50px) rotate(-45deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(-45deg);
+            }
+        }
+
+        .text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2em;
+            color: #fff;
+            text-shadow: 0 0 10px #fff;
+            animation: moveText 10s linear infinite;
+        }
+
+        @keyframes moveText {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-40%, -60%) scale(1.1);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="heart-container">
+        <div class="heart"></div>
+        <div class="text">gusto nga kita, apaka manhid mo king ina ka</div>
+    </div>
+
+</body>
+</html>
